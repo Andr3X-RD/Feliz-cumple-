@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Cumpleaños Mamá</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #ffe6f0, #ffccff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-align: center;
+      color: #ff0066;
+      text-shadow: 2px 2px 8px white;
+      animation: latido 1.2s infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    img {
+      width: 150px;
+      max-width: 50%;
+      border-radius: 10px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+      animation: aparecer 2s ease-in-out;
+      margin-bottom: 30px;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Globos */
+    .globo {
+      position: absolute;
+      bottom: -100px;
+      width: 30px;
+      height: 45px;
+      border-radius: 50%;
+      background-color: red;
+      opacity: 0.8;
+      animation: flotar 7s linear infinite;
+    }
+
+    .globo::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      width: 2px;
+      height: 20px;
+      background: #333;
+      transform: translateX(-50%);
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(10deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 ¡Feliz Cumpleaños Mamá! 🎉</h1>
+
+  <!-- Imagen GIF animado del pastel -->
+  <img src="https://www.gifsanimados.org/data/media/1033/tarta-torta-y-pastel-imagen-animada-0020.gif"
+       alt="Pastel animado">
+
+  <script>
+    function crearGlobo() {
+      const globo = document.createElement("div");
+      globo.classList.add("globo");
+
+      // Color aleatorio para los globos
+      const colores = ["#ff4d4d", "#ffcc00", "#66ff66", "#66ccff", "#ff66ff", "#ff9933"];
+      globo.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+
+      // Posición horizontal aleatoria
+      globo.style.left = Math.random() * window.innerWidth + "px";
+      globo.style.animationDuration = (5 + Math.random() * 4) + "s";
+
+      document.body.appendChild(globo);
+
+      // Eliminar el globo después de un tiempo
+      setTimeout(() => {
+        globo.remove();
+      }, 8000);
+    }
+
+    // Crear globos repetidamente
+    setInterval(crearGlobo, 400);
+  </script>
+</body>
+</html>
